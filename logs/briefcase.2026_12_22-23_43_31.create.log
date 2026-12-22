@@ -1,0 +1,226 @@
+Date/Time:       2026-12-22 23:43:31 
+Command line:    /Users/prostosergik/WWW/Testarea/dumper/github/gpsloggerdownloader/.venv/bin/briefcase create macOS
+
+OS Release:      Darwin 27.2.0
+OS Version:      Darwin Kernel Version 27.2.0: Wed Oct 14 23:47:07 PDT 2026; root:xnu-13432.41.4~25/RELEASE_ARM64_T8132
+Architecture:    arm64
+Platform:        macOS-27.2.1-arm64-arm-64bit-Mach-O
+
+Python exe:      /Users/prostosergik/WWW/Testarea/dumper/github/gpsloggerdownloader/.venv/bin/python3.15
+Python version:  3.15.2 (main, Oct 25 2026, 16:57:51) [Clang 21.0.0 (clang-2100.3.34.2)]
+Virtual env:     True
+Conda env:       False
+
+Briefcase:       0.4.8
+Target platform: macOS
+Target format:   app
+
+Environment Variables:
+	BASH_SILENCE_DEPRECATION_WARNING=1
+	COLORTERM=truecolor
+	HOME=/Users/prostosergik
+	HOMEBREW_CELLAR=/opt/homebrew/Cellar
+	HOMEBREW_PREFIX=/opt/homebrew
+	HOMEBREW_REPOSITORY=/opt/homebrew
+	INFOPATH=/opt/homebrew/share/info:
+	LANG=en_NZ.UTF-8
+	LOGNAME=prostosergik
+	OLDPWD=/Users/prostosergik/WWW/Testarea/dumper/github
+	OSLogRateLimit=64
+	PATH=/Users/prostosergik/WWW/Testarea/dumper/github/gpsloggerdownloader/.venv/bin:/opt/homebrew/Cellar/postgresql@15/15.15/bin:/Users/prostosergik/.local/bin:/opt/homebrew/bin:/opt/homebrew/sbin:/usr/local/bin:/System/Cryptexes/App/usr/bin:/usr/bin:/bin:/usr/sbin:/sbin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/local/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/bin:/var/run/com.apple.security.cryptexd/codex.system/bootstrap/usr/appleinternal/bin:/pkg/env/global/bin:/opt/homebrew/bin:/opt/podman/bin
+	PS1=(.venv) \[[1m\]\[\033[38;5;82m\]\u\[(B[m\] \[(B[m\]\[[1m\]\[\033[38;5;5m\][\t]\[(B[m\]:\[(B[m\]\[[1m\]\[\033[38;5;75m\]\w\[(B[m\]\$ \[(B[m\]
+	PWD=/Users/prostosergik/WWW/Testarea/dumper/github/gpsloggerdownloader
+	SHELL=/bin/bash
+	SHLVL=1
+	SSH_AUTH_SOCK=/var/run/com.apple.launchd.eQ35chSgbL/Listeners
+	TERM=xterm-256color
+	TERM_PROGRAM=Apple_Terminal
+	TERM_PROGRAM_VERSION=488.9
+	TERM_SESSION_ID=007EFB6C-BD64-43D3-AA90-C8D40D52AD1B
+	TMPDIR=/var/folders/mt/sk6twssx73dbzrdhzwqgx3v00000gn/T/
+	USER=prostosergik
+	VIRTUAL_ENV=/Users/prostosergik/WWW/Testarea/dumper/github/gpsloggerdownloader/.venv
+	VIRTUAL_ENV_PROMPT=.venv
+	XPC_FLAGS=0x0
+	XPC_SERVICE_NAME=0
+	_=/Users/prostosergik/WWW/Testarea/dumper/github/gpsloggerdownloader/.venv/bin/briefcase
+	__CFBundleIdentifier=com.apple.Terminal
+	__CF_USER_TEXT_ENCODING=0x1F5:0x0:0x0
+
+pyproject.toml:
+[tool.briefcase]
+project_name = "gps_logger_downloader"
+bundle = "com.prostosergik"
+version = "1.0.0"
+# PEP 639 SPDX license expression -- Briefcase requires a valid one to
+# build. MIT is just a reasonable default for a personal tool; change it
+# (e.g. to "LicenseRef-Proprietary" for "not actually open source") to
+# whatever actually applies before distributing this beyond your own Mac.
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{name = "Sergii Liskovskyi", email = "sergii.liskovskyi@gmail.com"},]
+url = "https://prostosergik.com"
+
+[tool.briefcase.app]
+formal_name = "GPS Logger Downloader"
+description = "Download, view, and manage tracks from an MTK-chipset USB GPS logger."
+sources = ["src"]
+
+# The actual device-communication/parsing requirement is pyusb; everything
+# else (datetime, struct, json, csv, zipfile, argparse) is stdlib.
+requires = [
+    "pyusb",
+]
+
+# Base image Briefcase generates every platform's icon sizes from --
+# no extension here; it appends .icns (macOS), .ico (Windows), etc.
+icon = "src/resources/gpsloggerdownloader"
+
+test_sources = []
+
+[tool.briefcase.app.macOS]
+universal_build = true
+requires = [
+    "toga-cocoa",
+    "std-nslog",
+]
+
+# Installer Background
+installer_background = "src/resources/gpsloggerdownloader-background"
+
+[tool.briefcase.app.linux]
+requires = [
+    "toga-gtk",
+]
+
+[tool.briefcase.app.linux.system.debian]
+system_requires = [
+    "libgirepository1.0-dev",
+    "libcairo2-dev",
+    "libpango1.0-dev",
+    "libwebkit2gtk-4.1-dev",
+    "libgtk-3-dev",
+]
+system_runtime_requires = [
+    "libgtk-3-0",
+    "libwebkit2gtk-4.1-0",
+    "gir1.2-webkit2-4.1",
+]
+
+[tool.briefcase.app.windows]
+requires = [
+    "toga-winforms",
+]
+
+Briefcase Log:
+[23:43:31] Saving log... started                                                                                                                                      console.py:566
+
+Main thread traceback:
+╭─────────────────────────────────────────────────────────────────────── Traceback (most recent call last) ────────────────────────────────────────────────────────────────────────╮
+│ /Users/prostosergik/WWW/Testarea/dumper/github/gpsloggerdownloader/.venv/lib/python3.15/site-packages/briefcase/__main__.py:23 in main                                           │
+│                                                                                                                                                                                  │
+│   20 │   │   Command, extra_cmdline = parse_cmdline(sys.argv[1:], console=console)                                                                                               │
+│   21 │   │   command = Command(console=console)                                                                                                                                  │
+│   22 │   │   options, overrides = command.parse_options(extra=extra_cmdline)                                                                                                     │
+│ ❱ 23 │   │   command.parse_config(                                                                                                                                               │
+│   24 │   │   │   Path.cwd() / "pyproject.toml",                                                                                                                                  │
+│   25 │   │   │   overrides=overrides,                                                                                                                                            │
+│   26 │   │   )                                                                                                                                                                   │
+│                                                                                                                                                                                  │
+│ ╭────────────────────────────────────────── locals ───────────────────────────────────────────╮                                                                                  │
+│ │       command = <briefcase.platforms.macOS.app.macOSAppCreateCommand object at 0x10b712660> │                                                                                  │
+│ │       console = <briefcase.console.Console object at 0x10b5fbcb0>                           │                                                                                  │
+│ │ extra_cmdline = []                                                                          │                                                                                  │
+│ │       options = {}                                                                          │                                                                                  │
+│ │     overrides = {}                                                                          │                                                                                  │
+│ │        result = 0                                                                           │                                                                                  │
+│ ╰─────────────────────────────────────────────────────────────────────────────────────────────╯                                                                                  │
+│                                                                                                                                                                                  │
+│ /Users/prostosergik/WWW/Testarea/dumper/github/gpsloggerdownloader/.venv/lib/python3.15/site-packages/briefcase/commands/base.py:1230 in parse_config                            │
+│                                                                                                                                                                                  │
+│   1227 │   │   │   # Parse the content of the pyproject.toml file, extracting                                                                                                    │
+│   1228 │   │   │   # any platform and output format configuration for each app,                                                                                                  │
+│   1229 │   │   │   # creating a single set of configuration options.                                                                                                             │
+│ ❱ 1230 │   │   │   global_config, app_configs = parse_config(                                                                                                                    │
+│   1231 │   │   │   │   filename,                                                                                                                                                 │
+│   1232 │   │   │   │   platform=self.platform,                                                                                                                                   │
+│   1233 │   │   │   │   output_format=self.output_format,                                                                                                                         │
+│                                                                                                                                                                                  │
+│ ╭────────────────────────────────────────────────── locals ──────────────────────────────────────────────────╮                                                                   │
+│ │  filename = PosixPath('/Users/prostosergik/WWW/Testarea/dumper/github/gpsloggerdownloader/pyproject.toml') │                                                                   │
+│ │ overrides = {}                                                                                             │                                                                   │
+│ │      self = <briefcase.platforms.macOS.app.macOSAppCreateCommand object at 0x10b712660>                    │                                                                   │
+│ ╰────────────────────────────────────────────────────────────────────────────────────────────────────────────╯                                                                   │
+│                                                                                                                                                                                  │
+│ /Users/prostosergik/WWW/Testarea/dumper/github/gpsloggerdownloader/.venv/lib/python3.15/site-packages/briefcase/config.py:1495 in parse_config                                   │
+│                                                                                                                                                                                  │
+│   1492 │   │   platform_data = None                                                                                                                                              │
+│   1493 │   │   for p in all_platforms:                                                                                                                                           │
+│   1494 │   │   │   try:                                                                                                                                                          │
+│ ❱ 1495 │   │   │   │   platform_block = app_data.pop(p)                                                                                                                          │
+│   1496 │   │   │   │                                                                                                                                                             │
+│   1497 │   │   │   │   if p == platform:                                                                                                                                         │
+│   1498 │   │   │   │   │   # If the platform matches the requested format, preserve                                                                                              │
+│                                                                                                                                                                                  │
+│ ╭───────────────────────────────────────────────────────────────────────────────── locals ─────────────────────────────────────────────────────────────────────────────────╮     │
+│ │      all_apps = {                                                                                                                                                        │     │
+│ │                 │   'formal_name': 'GPS Logger Downloader',                                                                                                              │     │
+│ │                 │   'description': 'Download, view, and manage tracks from an MTK-chipset USB GPS logger.',                                                              │     │
+│ │                 │   'sources': ['src'],                                                                                                                                  │     │
+│ │                 │   'requires': ['pyusb'],                                                                                                                               │     │
+│ │                 │   'icon': 'src/resources/gpsloggerdownloader',                                                                                                         │     │
+│ │                 │   'test_sources': [],                                                                                                                                  │     │
+│ │                 │   'macOS': {                                                                                                                                           │     │
+│ │                 │   │   'universal_build': True,                                                                                                                         │     │
+│ │                 │   │   'requires': ['toga-cocoa', 'std-nslog'],                                                                                                         │     │
+│ │                 │   │   'installer_background': 'src/resources/gpsloggerdownloader-background'                                                                           │     │
+│ │                 │   },                                                                                                                                                   │     │
+│ │                 │   'linux': {                                                                                                                                           │     │
+│ │                 │   │   'requires': ['toga-gtk'],                                                                                                                        │     │
+│ │                 │   │   'system': {                                                                                                                                      │     │
+│ │                 │   │   │   'debian': {                                                                                                                                  │     │
+│ │                 │   │   │   │   'system_requires': ['libgirepository1.0-dev', 'libcairo2-dev', 'libpango1.0-dev', 'libwebkit2gtk-4.1-dev', 'libgtk-3-dev'],              │     │
+│ │                 │   │   │   │   'system_runtime_requires': ['libgtk-3-0', 'libwebkit2gtk-4.1-0', 'gir1.2-webkit2-4.1']                                                   │     │
+│ │                 │   │   │   }                                                                                                                                            │     │
+│ │                 │   │   }                                                                                                                                                │     │
+│ │                 │   },                                                                                                                                                   │     │
+│ │                 │   'windows': {'requires': ['toga-winforms']}                                                                                                           │     │
+│ │                 }                                                                                                                                                        │     │
+│ │   all_formats = ['Xcode', 'app']                                                                                                                                         │     │
+│ │ all_platforms = ['android', 'iOS', 'linux', 'macOS', 'web', 'windows']                                                                                                   │     │
+│ │   app_configs = {}                                                                                                                                                       │     │
+│ │      app_data = 'GPS Logger Downloader'                                                                                                                                  │     │
+│ │      app_name = 'formal_name'                                                                                                                                            │     │
+│ │     base_path = PosixPath('/Users/prostosergik/WWW/Testarea/dumper/github/gpsloggerdownloader')                                                                          │     │
+│ │   config_file = PosixPath('/Users/prostosergik/WWW/Testarea/dumper/github/gpsloggerdownloader/pyproject.toml')                                                           │     │
+│ │       console = <briefcase.console.Console object at 0x10b5fbcb0>                                                                                                        │     │
+│ │             f = <_io.BufferedReader name='/Users/prostosergik/WWW/Testarea/dumper/github/gpsloggerdownloader/pyproject.toml'>                                            │     │
+│ │ global_config = {                                                                                                                                                        │     │
+│ │                 │   'project_name': 'gps_logger_downloader',                                                                                                             │     │
+│ │                 │   'bundle': 'com.prostosergik',                                                                                                                        │     │
+│ │                 │   'version': '1.0.0',                                                                                                                                  │     │
+│ │                 │   'license': 'MIT',                                                                                                                                    │     │
+│ │                 │   'license-files': ['LICENSE'],                                                                                                                        │     │
+│ │                 │   'authors': [{'name': 'Sergii Liskovskyi', 'email': 'sergii.liskovskyi@gmail.com'}],                                                                  │     │
+│ │                 │   'url': 'https://prostosergik.com'                                                                                                                    │     │
+│ │                 }                                                                                                                                                        │     │
+│ │ output_format = 'app'                                                                                                                                                    │     │
+│ │             p = 'android'                                                                                                                                                │     │
+│ │      platform = 'macOS'                                                                                                                                                  │     │
+│ │ platform_data = None                                                                                                                                                     │     │
+│ │     pyproject = {                                                                                                                                                        │     │
+│ │                 │   'tool': {                                                                                                                                            │     │
+│ │                 │   │   'briefcase': {                                                                                                                                   │     │
+│ │                 │   │   │   'project_name': 'gps_logger_downloader',                                                                                                     │     │
+│ │                 │   │   │   'bundle': 'com.prostosergik',                                                                                                                │     │
+│ │                 │   │   │   'version': '1.0.0',                                                                                                                          │     │
+│ │                 │   │   │   'license': 'MIT',                                                                                                                            │     │
+│ │                 │   │   │   'license-files': ['LICENSE'],                                                                                                                │     │
+│ │                 │   │   │   'authors': [{'name': 'Sergii Liskovskyi', 'email': 'sergii.liskovskyi@gmail.com'}],                                                          │     │
+│ │                 │   │   │   'url': 'https://prostosergik.com'                                                                                                            │     │
+│ │                 │   │   }                                                                                                                                                │     │
+│ │                 │   }                                                                                                                                                    │     │
+│ │                 }                                                                                                                                                        │     │
+│ ╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯     │
+╰──────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────────╯
+AttributeError: 'str' object has no attribute 'pop'

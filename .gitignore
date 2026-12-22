@@ -1,0 +1,16 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# --- Briefcase: build internals (huge, not needed in repo) ---
+.briefcase/
+build/
+dist/gpsloggerdownloader/    # Briefcase's per-platform build dirs
+
+# --- macOS clutter ---
+.DS_Store
+
+# --- Note: the published installer dist/*.dmg is intentionally COMMITTED ---
