@@ -21,8 +21,8 @@ Double-click to install, then launch it. The `.dmg` is ad-hoc self-signed (see b
 ## Source layout
 
 ```
-/
-├── src/
+src/ 
+├── gpsloggerdownloader/
 │   ├── __init__.py
 │   ├── __main__.py
 │   ├── app.py                 # Toga window / GUI
@@ -42,6 +42,10 @@ Requires a **Mac** (macOS build target).
 ```bash
 # One-time system dependency: pyusb needs native libusb
 brew install libusb
+
+# Create venv
+python3 -m venv .venv
+source .venv/bin/activate
 
 # Install Briefcase
 pip install briefcase
@@ -69,10 +73,3 @@ briefcase package macOS --adhoc-sign
 ## About the icon
 
 `src/gpsloggerdownloader/resources/gpsloggerdownloader.png` is a single 1024×1024 master image; Briefcase generates every platform size (and the macOS `.icns`) from it during `create`/`build`.
-
-## Before distributing publicly
-
-Placeholders in `pyproject.toml` are fine for personal builds but should be changed for public distribution:
-
-- `bundle = "com.example"` → a domain you control
-- `author` / `author_email` / `url` → your real details
